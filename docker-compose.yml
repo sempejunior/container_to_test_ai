@@ -1,0 +1,19 @@
+services:
+  desktop:
+    build: .
+    container_name: openclaw-desktop
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Sao_Paulo
+      - XDG_RUNTIME_DIR=/tmp/runtime-abc
+      - CUSTOM_RES_W=1920
+      - CUSTOM_RES_H=1080
+    ports:
+      - "3080:3000"
+      - "18789:18789"
+    volumes:
+      - ./data:/config
+      - ./.env:/config/.env:ro
+    shm_size: "1gb"
+    restart: unless-stopped
