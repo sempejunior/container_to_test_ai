@@ -69,7 +69,7 @@ su -s /bin/bash abc -c "HOME=$USER_HOME openclaw config set gateway.auth.mode to
 su -s /bin/bash abc -c "HOME=$USER_HOME openclaw config set gateway.auth.token $OPENCLAW_GATEWAY_TOKEN" 2>/dev/null || true
 su -s /bin/bash abc -c "HOME=$USER_HOME openclaw config set gateway.controlUi.allowInsecureAuth true" 2>/dev/null || true
 su -s /bin/bash abc -c "HOME=$USER_HOME openclaw config set gateway.controlUi.dangerouslyDisableDeviceAuth true" 2>/dev/null || true
-su -s /bin/bash abc -c "HOME=$USER_HOME openclaw config set agents.defaults.model.primary anthropic/claude-sonnet-4-5-20250929" 2>/dev/null || true
+su -s /bin/bash abc -c "HOME=$USER_HOME openclaw config set agents.defaults.model.primary openai/gpt-5" 2>/dev/null || true
 
 echo ""
 echo "=============================================="

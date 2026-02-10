@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     build-essential \
     ca-certificates \
+    openssl \
     gnupg \
     sudo \
     vim \
@@ -28,7 +29,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-dev \
     chromium \
   && rm -rf /var/lib/apt/lists/* \
-  && update-ca-certificates
+  && update-ca-certificates --fresh
+
+# Set SSL cert path for curl/node
+ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
 
 # Install Node.js 22.x (latest) manually for ARM64
 RUN ARCH=$(dpkg --print-architecture) \

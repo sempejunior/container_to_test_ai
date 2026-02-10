@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.9",
+    "lastTouchedAt": "2026-02-10T15:01:33.280Z"
+  },
+  "env": {
+    "shellEnv": {
+      "enabled": true
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ms-ai-services": {
+        "baseUrl": "http://ms-ai-services.ms.qa",
+        "apiKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY3ZDA0NjFkMzg0YTk2NDhkNjQyOWJjNiIsIm5hbWUiOiJhaV9wcm9kdWN0c19haV9jb3JlX3YxIiwic2NvcGUiOiJhcHBsaWNhdGlvbiIsImVuZ2luZXMiOnsiKiI6eyJycG0iOi0xLCJ0cG0iOi0xfX0sImlhdCI6MTc0MTcwMjY4NX0.TwzvYPe-a8YOXVAlo_n-UFTpquRLlGQekPgH2EyO87E",
+        "api": "openai-completions",
+        "authHeader": true,
+        "models": [
+          {
+            "id": "gpt-5",
+            "name": "gpt-5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ms-ai-services/gpt-5"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "mode": "token",
+      "token": "2048f96eecd1daf1ceced97e2a18f968"
+    }
+  }
+}
