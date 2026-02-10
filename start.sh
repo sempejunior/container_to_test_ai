@@ -3,6 +3,12 @@ set -e
 
 cd "$(dirname "$0")"
 
+# Use Rancher Desktop context if available
+if docker context inspect rancher-desktop >/dev/null 2>&1; then
+  export DOCKER_CONTEXT=rancher-desktop
+  echo "Using Rancher Desktop context"
+fi
+
 if [ ! -f .env ]; then
   echo "ERROR: .env file not found."
   echo "Copy .env.example to .env and fill in your API keys."
