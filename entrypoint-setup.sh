@@ -87,7 +87,7 @@ GITEOF
 fi
 
 DESKTOP_DIR="$USER_HOME/Desktop"
-rm -f "$DESKTOP_DIR/code-server.desktop" "$DESKTOP_DIR/firefox.desktop"
+rm -f "$DESKTOP_DIR/code-server.desktop"
 rm -f "$DESKTOP_DIR/core" "$DESKTOP_DIR/core."*
 
 cat > "$DESKTOP_DIR/vscode.desktop" <<'DESKEOF'
@@ -110,6 +110,16 @@ Type=Application
 Categories=Network;WebBrowser;
 DESKEOF
 chmod +x "$DESKTOP_DIR/chromium.desktop"
+
+cat > "$DESKTOP_DIR/firefox.desktop" <<'DESKEOF'
+[Desktop Entry]
+Name=Firefox
+Exec=firefox-esr --no-remote %u
+Icon=firefox-esr
+Type=Application
+Categories=Network;WebBrowser;
+DESKEOF
+chmod +x "$DESKTOP_DIR/firefox.desktop"
 
 cat > "$DESKTOP_DIR/terminal.desktop" <<'DESKEOF'
 [Desktop Entry]

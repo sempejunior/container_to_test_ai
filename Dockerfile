@@ -28,6 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-venv \
     python3-dev \
     chromium \
+    firefox-esr \
   && rm -rf /var/lib/apt/lists/* \
   && update-ca-certificates --fresh
 
@@ -71,6 +72,11 @@ RUN npm install -g \
 RUN if ! command -v python &>/dev/null; then \
       ln -s "$(which python3)" /usr/local/bin/python; \
     fi
+
+# Configure Firefox policies for automation (OpenClaw browser access)
+RUN mkdir -p /usr/lib/firefox-esr/distribution \
+  && echo '{"policies":{"DisableAppUpdate":true,"DontCheckDefaultBrowser":true,"NoDefaultBookmarks":true,"DisableTelemetry":true,"DisableFirefoxStudies":true,"DisablePocket":true,"OverrideFirstRunPage":"","OverridePostUpdatePage":"","Preferences":{"browser.shell.checkDefaultBrowser":{"Value":false,"Status":"locked"},"datareporting.policy.dataSubmissionEnabled":{"Value":false,"Status":"locked"},"browser.newtabpage.activity-stream.showSponsored":{"Value":false,"Status":"locked"},"browser.newtabpage.activity-stream.showSponsoredTopSites":{"Value":false,"Status":"locked"}}}}' \
+     > /usr/lib/firefox-esr/distribution/policies.json
 
 # Setup OpenClaw Gateway service
 RUN mkdir -p /etc/s6-overlay/s6-rc.d/svc-openclaw-gw/dependencies.d \

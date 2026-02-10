@@ -2,6 +2,8 @@ services:
   desktop:
     build: .
     container_name: openclaw-desktop
+    env_file:
+      - .env
     environment:
       - PUID=1000
       - PGID=1000
